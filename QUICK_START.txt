@@ -1,0 +1,90 @@
+# Quick Start Instructions
+
+## 🚀 Start Everything in 3 Steps
+
+### Step 1: Open First Terminal
+```bash
+cd d:\api\backend
+npm install
+npm run dev
+```
+
+Wait for message: `🚀 E-Commerce Order Management API running on http://localhost:5000`
+
+### Step 2: Open Second Terminal
+```bash
+cd d:\api\frontend
+npm install
+npm start
+```
+
+Wait for: `Compiled successfully! Local: http://localhost:3000`
+
+### Step 3: Open Browser
+```
+http://localhost:3000
+```
+
+## ✅ Test Registration
+1. Click **"Register here"**
+2. Fill form:
+   - Name: Any name
+   - Email: yourname@test.com
+   - Password: password123
+3. Click **Register**
+4. You're logged in! ✅
+
+## ✅ Create Your First Order
+1. Click **"+ Create New Order"**
+2. Add Product:
+   - Product ID: PROD-001
+   - Name: Laptop
+   - Quantity: 1
+   - Price: 50000
+3. Click **"+ Add Item"** (optional)
+4. Fill Shipping Address
+5. Select Payment Method
+6. Click **"Create Order"** ✅
+7. Copy Order ID from success message
+
+## ✅ Test in Postman
+1. Open Postman
+2. Click **Import**
+3. Select `d:\api\documentation\Postman_Collection.json`
+4. Go to **Authentication** → **Login User**
+5. Click **Send** - Get tokens
+6. Copy jwtToken to environment
+7. Test all endpoints ✅
+
+## 📖 Full Documentation
+- Setup Guide: `documentation/SETUP_GUIDE.md`
+- API Docs: `documentation/API_DOCUMENTATION.md`
+- Postman Guide: `documentation/POSTMAN_TESTING_CHECKLIST.md`
+
+## 🆘 Common Issues
+
+**Backend won't start:**
+- Check MongoDB is running: type `mongod` in new terminal
+- Check port 5000 is free: close other apps using it
+
+**Frontend won't start:**
+- Delete `node_modules` and `package-lock.json`
+- Run `npm install` again
+
+**Can't login:**
+- Register first if you haven't
+- Check backend is running
+- Check email/password is correct
+
+**Postman token error:**
+- Login first to get new token
+- Copy token to environment variable `{{jwt_token}}`
+
+**Still stuck?**
+- Check documentation files
+- Look at console errors
+- Verify both servers are running
+
+---
+
+✨ **You're all set! Happy coding!** ✨
