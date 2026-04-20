@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { orderService } from '../services/apiService';
 import '../styles/CreateOrder.css';
 
@@ -351,7 +352,7 @@ function CreateOrderPage() {
 
         {/* Submit Button */}
         <div className="form-actions">
-          <a href="/orders" className="btn-secondary">Cancel</a>
+          <Link to="/orders" className="btn-secondary">Cancel</Link>
           <button type="submit" disabled={loading} className="btn-primary" style={{ fontSize: '16px', padding: '10px 30px' }}>
             {loading ? 'Creating Order...' : 'Create Order'}
           </button>

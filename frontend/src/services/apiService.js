@@ -120,7 +120,18 @@ export const orderService = {
   }
 };
 
+// ============= CONTACT SERVICES =============
+
+export const contactService = {
+  // Submit contact form
+  submitContact: async (contactData) => {
+    const response = await apiClient.post('/contact/submit', contactData);
+    return response.data;
+  }
+};
+
 export default {
   authService,
-  orderService
+  orderService,
+  contactService
 };

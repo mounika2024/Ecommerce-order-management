@@ -86,3 +86,75 @@ VALUES (
 -- Display table structure confirmation
 SELECT 'Users table created successfully' as Status;
 SELECT 'Orders table created successfully' as Status;
+
+
+CREATE TABLE orders (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  orderId VARCHAR(255) UNIQUE NOT NULL,
+  userId VARCHAR(255) NOT NULL,
+  items JSON NOT NULL,
+  totalAmount DECIMAL(10,2) NOT NULL,
+  tax DECIMAL(10,2) DEFAULT 0,
+  discount DECIMAL(10,2) DEFAULT 0,
+  finalAmount DECIMAL(10,2) NOT NULL,
+  status ENUM('pending', 'processing', 'shipped', 'delivered', 'cancelled') DEFAULT 'pending',
+  paymentMethod ENUM('credit_card', 'debit_card', 'paypal', 'upi', 'cash_on_delivery') NOT NULL,
+  paymentStatus ENUM('pending', 'completed', 'failed', 'refunded') DEFAULT 'pending',
+  street VARCHAR(255) NOT NULL,
+  city VARCHAR(255) NOT NULL,
+  state VARCHAR(255) NOT NULL,
+  zipCode VARCHAR(255) NOT NULL,
+  country VARCHAR(255) NOT NULL,
+  phone VARCHAR(255) NOT NULL,
+  trackingNumber VARCHAR(255),
+  notes TEXT,
+  createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  INDEX idx_userId (userId),
+  INDEX idx_status (status)
+);
+
+DROP TABLE orders;
+
+CREATE TABLE contacts (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  name VARCHAR(100) NOT NULL,
+  email VARCHAR(255) NOT NULL,
+  subject ENUM('general', 'support', 'billing', 'feature', 'partnership', 'other') NOT NULL,
+  message TEXT NOT NULL,
+  status ENUM('new', 'read', 'replied', 'closed') DEFAULT 'new',
+  priority ENUM('low', 'medium', 'high', 'urgent') DEFAULT 'medium',
+  userId VARCHAR(255),
+  ipAddress VARCHAR(45),
+  userAgent TEXT,
+  createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  
+  INDEX idx_status (status),
+  INDEX idx_subject (subject),
+  INDEX idx_createdAt (createdAt),
+  INDEX idx_userId (userId),
+  
+  FOREIGN KEY (userId) REFERENCES users(userId) ON DELETE SET NULL
+);
+
+DROP TABLE users;
+
+CREATE TABLE users (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  userId VARCHAR(255) UNIQUE NOT NULL,
+  name VARCHAR(255) NOT NULL,
+  email VARCHAR(255) UNIQUE NOT NULL,
+  password VARCHAR(255) NOT NULL,
+  apiToken VARCHAR(255) UNIQUE,
+  role ENUM('customer', 'admin') DEFAULT 'customer',
+  phone VARCHAR(255),
+  street VARCHAR(255),
+  city VARCHAR(255),
+  state VARCHAR(255),
+  zipCode VARCHAR(255),
+  country VARCHAR(255),
+  isActive BOOLEAN DEFAULT TRUE,
+  createdAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);

@@ -64,10 +64,27 @@
   background-color: #c0392b;
 }
 
-.user-info {
-  color: #3498db;
+.navbar.public-navbar {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+}
+
+.navbar.public-navbar .navbar-brand h2 {
+  background: linear-gradient(45deg, #ffffff, #e0e7ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.navbar.public-navbar .nav-link {
+  color: rgba(255, 255, 255, 0.9);
   font-weight: 600;
-  font-size: 14px;
+}
+
+.navbar.public-navbar .nav-link:hover {
+  color: white;
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-1px);
 }
 
 .main-content {

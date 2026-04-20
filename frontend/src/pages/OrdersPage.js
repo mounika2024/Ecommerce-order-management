@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { orderService } from '../services/apiService';
 import '../styles/Orders.css';
 
@@ -67,7 +68,7 @@ function OrdersPage() {
       {orders.length === 0 ? (
         <div className="no-orders">
           <p>No orders found</p>
-          <a href="/create-order" className="btn-primary">Create New Order</a>
+          <Link to="/create-order" className="btn-primary">Create New Order</Link>
         </div>
       ) : (
         <>
@@ -109,9 +110,9 @@ function OrdersPage() {
                 </div>
 
                 <div className="order-actions">
-                  <a href={`/order-detail/${order.orderId}`} className="btn-secondary">
+                  <Link to={`/order-detail/${order.orderId}`} className="btn-secondary">
                     View Details
-                  </a>
+                  </Link>
                   {order.status === 'pending' && (
                     <button
                       onClick={() => handleCancelOrder(order.orderId)}
@@ -145,9 +146,9 @@ function OrdersPage() {
         </>
       )}
 
-      <a href="/create-order" className="btn-primary create-order-btn">
+      <Link to="/create-order" className="btn-primary create-order-btn">
         + Create New Order
-      </a>
+      </Link>
     </div>
   );
 }
